@@ -46,7 +46,7 @@ version comparisions used to toggle features or behavior.
 {{- $safeVersion := .Values.image.tag -}}
 {{- if (eq $safeVersion "shuri") -}}
   {{- $safeVersion = "v20.07.1" -}}
-{{- else if  (regexMatch "^[^v].*" $safeVersion) -}}
+{{- else if or (regexMatch "^[^v].*" $safeVersion) (semverCompare "< 21.03.0" $safeVersion) -}}
   {{- $safeVersion = "v50.0.0" -}}
 {{- else -}}
   {{- $safeVersion = regexReplaceAll "-preview.*$" $safeVersion "" -}}
