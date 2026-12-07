@@ -46,7 +46,7 @@ preUpgradeHook:
   ## Run the v24-to-v25 StatefulSet selector migration Job on helm upgrade.
   ## Once every cluster has migrated past the v24-to-v25 selector change this
   ## can be set to false (it then becomes pure per-upgrade overhead).
-  enabled: true
+  enabled: false
   image:
     registry: docker.io
     repository: bitnami/kubectl
